@@ -1,0 +1,16 @@
+import Sequelize from 'sequelize'
+import dotenvFlow from 'dotenv-flow'
+dotenvFlow.config()
+ 
+const sequelize = new Sequelize(
+    process.env.DB_NAME,
+    process.env.DB_USER, 
+    process.env.DB_PASS,
+    {
+        dialect: process.env.DB_DIALECT,
+        host: process.env.DB_HOST,
+        dialectOptions: {}
+    }
+)
+ 
+export default sequelize
